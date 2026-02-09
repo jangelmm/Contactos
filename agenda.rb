@@ -37,12 +37,12 @@ class Agenda
       else
         puts "ERROR, Seleccione una opcion valida"
       end
-      system("clear")
+      limpiar_pantalla
     end while opcion != 5
   end
 
   def nuevo_contacto
-    system("clear")
+    limpiar_pantalla
     puts "\n\nNuevo Contacto"
     puts "-" * 65
 
@@ -52,7 +52,7 @@ class Agenda
 
     c = Contacto.new(nombre, telefono, email)
     @contactos.push(c)
-    system("clear")
+    limpiar_pantalla
   end
 
   def editar_contacto(id)
@@ -65,7 +65,7 @@ class Agenda
 
     @contactos[id] = Contacto.new(nombre, telefono, email)
 
-    system("clear")
+    limpiar_pantalla
   end
 
   def eliminar_contacto(c)
@@ -76,11 +76,12 @@ class Agenda
   def selec_contacto
     puts "Ingrese el ID del usuario: "
     id = gets.chomp.to_i
-    system("clear")
+    limpiar_pantalla
 
     begin
       contacto = @contactos[id]
       mostrar_contacto contacto,id
+
       puts "1. Editar\t2. Eliminar\t3.Salir\nSeleccione una opcion valida: "
       opcion = gets.chomp.to_i
       case opcion
@@ -94,7 +95,7 @@ class Agenda
       else
         puts "Error, digite una opcion valida"
       end
-      system("clear")
+      limpiar_pantalla
     end while opcion != 3
   end
 
@@ -119,16 +120,17 @@ class Agenda
     puts "Digite el nombre/ruta del archivo.csv: "
     @ruta = gets.chomp
     @persistencia.escribir(@contactos,@ruta)
+    puts "Contactos exportados correctamente"
   end
 
   def mostrar_contactos
     puts "ID\t|Nombre\t\t|Telefono\t|Email\t\t"
     puts "-" * 65
-    i = 0
-    @contactos.each do |c|
+    
+    @contactos.each_with_index do |c, i|
       puts "#{i}\t|#{c.nombre}\t\t|#{c.telefono}\t|#{c.email}\t\t"
-      i += 1
     end
+
     puts "-" * 65
   end
 
@@ -137,6 +139,10 @@ class Agenda
     puts "-" * 65
     puts "#{id}\t|#{c.nombre}\t\t|#{c.telefono}\t|#{c.email}\t"
     puts "-" * 65
+  end
+
+  def limpiar_pantalla
+    system(Gem.win_platform? ? "cls" : "clear")
   end
 
 end
