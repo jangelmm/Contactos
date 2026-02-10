@@ -99,16 +99,11 @@ class Agenda
     end while opcion != 3
   end
 
-  def persistir_informacion
-    @persistencia.escribir @contactos, @ruta
-    puts "\tGuardando cambios...\n\tCambios Guardados"
-  end
-
   def importar_informacion
     persistir_informacion
   
     loop do
-      puts "Digite el nombre/ruta del archivo.csv: "
+      puts "Digite el nombre del archivo.csv: "
       @ruta = gets.chomp
       break if leer_informacion
     end
@@ -122,10 +117,18 @@ class Agenda
   end
 
   def exportar_informacion
-    puts "Digite el nombre/ruta del archivo.csv: "
-    @ruta = gets.chomp
-    @persistencia.escribir(@contactos,@ruta)
+
+    begin
+      puts "Digite el nombre del archivo.csv: "
+      @ruta = gets.chomp
+    end while !@persistencia.escribir(@contactos,@ruta)
+
     puts "\tContactos exportados correctamente"
+  end
+
+  def persistir_informacion
+    @persistencia.escribir @contactos, @ruta
+    puts "\tGuardando cambios...\n\tCambios Guardados"
   end
 
   def mostrar_contactos
