@@ -20,6 +20,10 @@ class Persistencia
     end  
 
     return contactos
+
+  rescue Errno::ENOENT => e
+    puts "Error - archivo no encontrado: #{e.message}"
+    []
   end
 
   def escribir contactos, ruta
@@ -32,5 +36,7 @@ class Persistencia
     end
 
     return true
+  rescue Errno::ENOENT => e
+    puts "Error - ruta/nombre no valida: #{e.message}"
   end
 end
